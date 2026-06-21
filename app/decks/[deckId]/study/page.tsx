@@ -40,7 +40,6 @@ export default async function StudyPage({
   );
   const reviewedIds = new Set((progress ?? []).map((p) => p.card_id));
 
-  // Cards due = never reviewed yet OR due now
   const dueCards = (allCards ?? []).filter(
     (c: Card) => !reviewedIds.has(c.id) || dueSet.has(c.id)
   );
@@ -48,7 +47,7 @@ export default async function StudyPage({
   if (!allCards?.length) {
     return (
       <div className="min-h-full flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-2">
+        <h2 className="text-xl font-bold text-black dark:text-white mb-2">
           No cards in this deck yet
         </h2>
         <Link
@@ -64,11 +63,11 @@ export default async function StudyPage({
   if (dueCards.length === 0) {
     return (
       <div className="min-h-full flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-2">
+        <h2 className="text-xl font-bold text-black dark:text-white mb-2">
           Nothing due for review!
         </h2>
-        <p className="text-slate-500 dark:text-[#8b98a5] mb-6">
-          All cards in <span className="font-medium dark:text-[#e7e9ea]">{deck.title}</span> are
+        <p className="text-gray-700 dark:text-gray-300 font-medium mb-6">
+          All cards in <span className="font-bold text-black dark:text-white">{deck.title}</span> are
           scheduled for later.
         </p>
         <Link
@@ -86,21 +85,17 @@ export default async function StudyPage({
       <nav className="bg-white dark:bg-[#1e2732] border-b border-slate-200 dark:border-[#38444d] px-6 py-4 flex items-center gap-3">
         <Link
           href={`/decks/${deckId}`}
-          className="text-sm text-slate-500 dark:text-[#8b98a5] hover:text-slate-700 dark:hover:text-[#e7e9ea] transition"
+          className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition"
         >
           ← {deck.title}
         </Link>
         <span className="text-slate-300 dark:text-[#38444d]">/</span>
-        <span className="text-sm font-medium text-slate-900 dark:text-[#e7e9ea]">
+        <span className="text-sm font-bold text-black dark:text-white">
           Study Session
         </span>
       </nav>
 
-      <StudySession
-        cards={dueCards}
-        deckId={deckId}
-        deckTitle={deck.title}
-      />
+      <StudySession cards={dueCards} deckId={deckId} deckTitle={deck.title} />
     </div>
   );
 }

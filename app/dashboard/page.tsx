@@ -27,20 +27,20 @@ export default async function DashboardPage() {
   return (
     <div className="min-h-full">
       <nav className="bg-white dark:bg-[#1e2732] border-b border-slate-200 dark:border-[#38444d] px-6 py-4 flex items-center justify-between">
-        <span className="font-bold text-lg text-slate-900 dark:text-[#e7e9ea]">FlashCards</span>
+        <span className="font-bold text-lg text-black dark:text-white">FlashCards</span>
         <div className="flex items-center gap-4">
           <ThemeToggle />
-          <span className="text-sm text-slate-500 dark:text-[#8b98a5]">{user!.email}</span>
+          <span className="text-sm text-gray-700 dark:text-gray-300">{user!.email}</span>
           <Link
             href="/profile"
-            className="text-sm text-slate-600 dark:text-[#8b98a5] hover:text-slate-900 dark:hover:text-[#e7e9ea] transition"
+            className="text-sm text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition font-medium"
           >
             Profile
           </Link>
           <form action={logout}>
             <button
               type="submit"
-              className="text-sm text-slate-600 dark:text-[#8b98a5] hover:text-slate-900 dark:hover:text-[#e7e9ea] transition"
+              className="text-sm text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition font-medium"
             >
               Sign out
             </button>
@@ -49,10 +49,9 @@ export default async function DashboardPage() {
       </nav>
 
       <main className="max-w-5xl mx-auto px-6 py-10 space-y-12">
-        {/* Personal decks */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea]">
+            <h2 className="text-xl font-bold text-black dark:text-white">
               My Personal Decks
             </h2>
             <Link
@@ -69,17 +68,12 @@ export default async function DashboardPage() {
               body="Create your first deck to start studying."
             />
           ) : (
-            <DeckGrid
-              decks={personalDecks}
-              showDelete
-              deleteAction={deleteDeck}
-            />
+            <DeckGrid decks={personalDecks} showDelete deleteAction={deleteDeck} />
           )}
         </section>
 
-        {/* Global/university decks */}
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-6">
+          <h2 className="text-xl font-bold text-black dark:text-white mb-6">
             Explore University Decks
           </h2>
 
@@ -100,8 +94,8 @@ export default async function DashboardPage() {
 function EmptyState({ heading, body }: { heading: string; body: string }) {
   return (
     <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#38444d] px-8 py-12 text-center">
-      <p className="font-medium text-slate-700 dark:text-[#e7e9ea]">{heading}</p>
-      <p className="mt-1 text-sm text-slate-400 dark:text-[#8b98a5]">{body}</p>
+      <p className="font-semibold text-black dark:text-white">{heading}</p>
+      <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{body}</p>
     </div>
   );
 }
@@ -123,11 +117,11 @@ function DeckGrid({
           className="group relative rounded-xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] p-5 shadow-sm hover:shadow-md dark:hover:shadow-black/30 transition"
         >
           <Link href={`/decks/${deck.id}`} className="block">
-            <h3 className="font-semibold text-slate-900 dark:text-[#e7e9ea] group-hover:text-indigo-600 dark:group-hover:text-[#1d9bf0] transition truncate">
+            <h3 className="font-bold text-black dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#1d9bf0] transition truncate">
               {deck.title}
             </h3>
             {deck.description && (
-              <p className="mt-1 text-sm text-slate-500 dark:text-[#8b98a5] line-clamp-2">
+              <p className="mt-1 text-sm text-gray-700 dark:text-gray-300 line-clamp-2">
                 {deck.description}
               </p>
             )}
@@ -142,7 +136,7 @@ function DeckGrid({
             >
               <button
                 type="submit"
-                className="text-xs text-red-400 hover:text-red-600 transition"
+                className="text-xs text-red-500 hover:text-red-700 font-medium transition"
               >
                 Delete
               </button>

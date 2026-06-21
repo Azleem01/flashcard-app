@@ -26,7 +26,7 @@ export function CardForm({ deckId, card, onDone }: CardFormProps) {
       {card && <input type="hidden" name="card_id" value={card.id} />}
 
       <div>
-        <label className="block text-xs font-medium text-slate-600 dark:text-[#8b98a5] mb-1">
+        <label className="block text-xs font-bold text-black dark:text-white mb-1">
           Front
         </label>
         <textarea
@@ -35,12 +35,12 @@ export function CardForm({ deckId, card, onDone }: CardFormProps) {
           rows={2}
           defaultValue={card?.front_text}
           placeholder="Question or term…"
-          className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+          className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-gray-400 dark:placeholder:text-gray-500"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-slate-600 dark:text-[#8b98a5] mb-1">
+        <label className="block text-xs font-bold text-black dark:text-white mb-1">
           Back
         </label>
         <textarea
@@ -49,7 +49,7 @@ export function CardForm({ deckId, card, onDone }: CardFormProps) {
           rows={2}
           defaultValue={card?.back_text}
           placeholder="Answer or definition…"
-          className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+          className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-gray-400 dark:placeholder:text-gray-500"
         />
       </div>
 
@@ -65,7 +65,7 @@ export function CardForm({ deckId, card, onDone }: CardFormProps) {
           <button
             type="button"
             onClick={onDone}
-            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-3 py-2 text-sm text-slate-600 dark:text-[#8b98a5] hover:bg-slate-50 dark:hover:bg-[#253341] transition"
+            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-3 py-2 text-sm font-semibold text-black dark:text-white hover:bg-slate-50 dark:hover:bg-[#253341] transition"
           >
             Cancel
           </button>

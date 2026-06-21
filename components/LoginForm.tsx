@@ -7,15 +7,11 @@ import { Suspense } from "react";
 
 function LoginFormInner() {
   const [, loginAction, loginPending] = useActionState(
-    async (_: unknown, formData: FormData) => {
-      await login(formData);
-    },
+    async (_: unknown, formData: FormData) => { await login(formData); },
     null
   );
   const [, signupAction, signupPending] = useActionState(
-    async (_: unknown, formData: FormData) => {
-      await signup(formData);
-    },
+    async (_: unknown, formData: FormData) => { await signup(formData); },
     null
   );
 
@@ -38,10 +34,7 @@ function LoginFormInner() {
 
       <form className="space-y-4">
         <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-slate-700 dark:text-[#e7e9ea] mb-1"
-          >
+          <label htmlFor="email" className="block text-sm font-bold text-black dark:text-white mb-1">
             Email
           </label>
           <input
@@ -50,14 +43,11 @@ function LoginFormInner() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+            className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-gray-400 dark:placeholder:text-gray-500"
           />
         </div>
         <div>
-          <label
-            htmlFor="password"
-            className="block text-sm font-medium text-slate-700 dark:text-[#e7e9ea] mb-1"
-          >
+          <label htmlFor="password" className="block text-sm font-bold text-black dark:text-white mb-1">
             Password
           </label>
           <input
@@ -67,7 +57,7 @@ function LoginFormInner() {
             required
             autoComplete="current-password"
             minLength={6}
-            className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+            className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-gray-400 dark:placeholder:text-gray-500"
           />
         </div>
 
@@ -84,7 +74,7 @@ function LoginFormInner() {
             type="submit"
             formAction={signupAction}
             disabled={loginPending || signupPending}
-            className="flex-1 rounded-lg border border-slate-300 dark:border-[#38444d] px-4 py-2 text-sm font-semibold text-slate-700 dark:text-[#e7e9ea] hover:bg-slate-50 dark:hover:bg-[#253341] disabled:opacity-50 transition"
+            className="flex-1 rounded-lg border border-slate-300 dark:border-[#38444d] px-4 py-2 text-sm font-semibold text-black dark:text-white hover:bg-slate-50 dark:hover:bg-[#253341] disabled:opacity-50 transition"
           >
             {signupPending ? "Signing up…" : "Sign up"}
           </button>

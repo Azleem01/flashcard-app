@@ -38,31 +38,30 @@ export default async function ProfilePage() {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard"
-            className="text-sm text-slate-500 dark:text-[#8b98a5] hover:text-slate-700 dark:hover:text-[#e7e9ea] transition"
+            className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition"
           >
             ← Dashboard
           </Link>
           <span className="text-slate-300 dark:text-[#38444d]">/</span>
-          <span className="text-sm font-medium text-slate-900 dark:text-[#e7e9ea]">Profile</span>
+          <span className="text-sm font-bold text-black dark:text-white">Profile</span>
         </div>
         <ThemeToggle />
       </nav>
 
       <main className="max-w-xl mx-auto px-6 py-10 space-y-10">
-        {/* Account info */}
         <section>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#e7e9ea] mb-4">Account</h2>
+          <h2 className="text-lg font-bold text-black dark:text-white mb-4">Account</h2>
           <div className="rounded-xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] px-5 py-4 shadow-sm space-y-3">
             <div>
-              <p className="text-xs font-medium text-slate-400 dark:text-[#8b98a5] uppercase tracking-wide">
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                 Email
               </p>
-              <p className="text-sm text-slate-800 dark:text-[#e7e9ea] mt-0.5">{user!.email}</p>
+              <p className="text-sm font-medium text-black dark:text-white mt-0.5">{user!.email}</p>
             </div>
             <form action={logout}>
               <button
                 type="submit"
-                className="text-sm text-red-500 hover:text-red-700 transition"
+                className="text-sm font-medium text-red-500 hover:text-red-700 transition"
               >
                 Sign out
               </button>
@@ -70,23 +69,21 @@ export default async function ProfilePage() {
           </div>
         </section>
 
-        {/* Push notifications */}
         <section>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#e7e9ea] mb-4">
+          <h2 className="text-lg font-bold text-black dark:text-white mb-4">
             Notifications
           </h2>
           <PushToggle initialEndpoint={activeEndpoint} />
         </section>
 
-        {/* Reminder frequency */}
         <section>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#e7e9ea] mb-1">
+          <h2 className="text-lg font-bold text-black dark:text-white mb-1">
             Reminder Frequency
           </h2>
-          <p className="text-sm text-slate-500 dark:text-[#8b98a5] mb-4">
+          <p className="text-sm text-gray-600 dark:text-gray-400 font-medium mb-4">
             How often to send a push notification when you have cards due.
             <br />
-            <span className="text-xs text-slate-400 dark:text-[#8b98a5]">
+            <span className="text-xs text-gray-500 dark:text-gray-500">
               Note: Sub-daily intervals require a Vercel Pro plan. On Hobby, the cron runs once daily.
             </span>
           </p>
@@ -98,10 +95,10 @@ export default async function ProfilePage() {
               {INTERVAL_OPTIONS.map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex items-center gap-2.5 cursor-pointer rounded-lg border px-3 py-2.5 text-sm transition ${
+                  className={`flex items-center gap-2.5 cursor-pointer rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
                     currentInterval === opt.value
                       ? "border-indigo-500 dark:border-[#1d9bf0] bg-indigo-50 dark:bg-[#1d3a4f] text-indigo-700 dark:text-[#1d9bf0]"
-                      : "border-slate-200 dark:border-[#38444d] text-slate-700 dark:text-[#e7e9ea] hover:border-slate-300 dark:hover:border-[#8b98a5]"
+                      : "border-slate-200 dark:border-[#38444d] text-black dark:text-white hover:border-slate-400 dark:hover:border-gray-400"
                   }`}
                 >
                   <input

@@ -5,16 +5,16 @@ export default function NewDeckPage() {
   return (
     <div className="min-h-full flex items-start justify-center pt-20 px-4">
       <div className="w-full max-w-md">
-        <div className="mb-6 flex items-center gap-2">
+        <div className="mb-6">
           <Link
             href="/dashboard"
-            className="text-sm text-slate-500 dark:text-[#8b98a5] hover:text-slate-700 dark:hover:text-[#e7e9ea] transition"
+            className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition"
           >
             ← Dashboard
           </Link>
         </div>
 
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#e7e9ea] mb-6">
+        <h1 className="text-2xl font-bold text-black dark:text-white mb-6">
           Create a New Deck
         </h1>
 
@@ -22,7 +22,7 @@ export default function NewDeckPage() {
           <div>
             <label
               htmlFor="title"
-              className="block text-sm font-medium text-slate-700 dark:text-[#e7e9ea] mb-1"
+              className="block text-sm font-bold text-black dark:text-white mb-1"
             >
               Title <span className="text-red-500">*</span>
             </label>
@@ -32,14 +32,14 @@ export default function NewDeckPage() {
               type="text"
               required
               placeholder="e.g. Biochemistry Chapter 4"
-              className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+              className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition placeholder:text-gray-400 dark:placeholder:text-gray-500"
             />
           </div>
 
           <div>
             <label
               htmlFor="description"
-              className="block text-sm font-medium text-slate-700 dark:text-[#e7e9ea] mb-1"
+              className="block text-sm font-bold text-black dark:text-white mb-1"
             >
               Description
             </label>
@@ -48,7 +48,7 @@ export default function NewDeckPage() {
               name="description"
               rows={3}
               placeholder="Optional description…"
-              className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm text-slate-900 dark:text-[#e7e9ea] outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-slate-400 dark:placeholder:text-[#8b98a5]"
+              className="w-full rounded-lg border border-slate-300 dark:border-[#38444d] bg-white dark:bg-[#253341] px-3 py-2 text-sm font-medium text-black dark:text-white outline-none focus:border-indigo-500 dark:focus:border-[#1d9bf0] focus:ring-2 focus:ring-indigo-200 dark:focus:ring-[#1d9bf0]/20 transition resize-none placeholder:text-gray-400 dark:placeholder:text-gray-500"
             />
           </div>
 

@@ -14,8 +14,8 @@ export default function LoginPage({
       </div>
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#e7e9ea]">FlashCards</h1>
-          <p className="mt-2 text-slate-500 dark:text-[#8b98a5]">Spaced repetition for students</p>
+          <h1 className="text-3xl font-bold text-black dark:text-white">FlashCards</h1>
+          <p className="mt-2 text-gray-600 dark:text-gray-400">Spaced repetition for students</p>
         </div>
         <LoginForm />
       </div>

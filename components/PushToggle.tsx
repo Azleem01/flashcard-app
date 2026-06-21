@@ -44,8 +44,6 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
 
     try {
       const registration = await navigator.serviceWorker.ready;
-
-      // Unsubscribe any stale subscription before creating a fresh one
       const existing = await registration.pushManager.getSubscription();
       if (existing) await existing.unsubscribe();
 
@@ -111,7 +109,7 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
   return (
     <div className="space-y-4">
       {/* iOS notice */}
-      <div className="rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
+      <div className="rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 px-4 py-3 text-sm font-medium text-amber-900 dark:text-amber-300">
         <strong>iOS users:</strong> Web Push only works for PWAs added to your
         Home Screen (iOS 16.4+). Tap the Share button → &ldquo;Add to Home Screen&rdquo; first.
       </div>
@@ -119,8 +117,8 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
       {/* Toggle row */}
       <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] px-5 py-4 shadow-sm">
         <div>
-          <p className="font-medium text-slate-900 dark:text-[#e7e9ea]">Study Reminders</p>
-          <p className="text-sm text-slate-500 dark:text-[#8b98a5]">
+          <p className="font-bold text-black dark:text-white">Study Reminders</p>
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
             {isEnabled
               ? "Push notifications are enabled."
               : "Get notified when cards are due for review."}
@@ -144,22 +142,21 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
         </button>
       </div>
 
-      {/* Test + status */}
       {isEnabled && (
         <div className="space-y-2">
           <button
             type="button"
             onClick={sendTest}
             disabled={testStatus === "sending"}
-            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-4 py-2 text-sm font-medium text-slate-700 dark:text-[#e7e9ea] hover:bg-slate-50 dark:hover:bg-[#253341] disabled:opacity-50 transition"
+            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-4 py-2 text-sm font-semibold text-black dark:text-white hover:bg-slate-50 dark:hover:bg-[#253341] disabled:opacity-50 transition"
           >
             {testStatus === "sending" ? "Sending…" : "Send Test Notification"}
           </button>
           {testStatus === "sent" && (
-            <p className="text-sm text-green-600 dark:text-green-400 font-medium">{testMessage}</p>
+            <p className="text-sm font-semibold text-green-700 dark:text-green-400">{testMessage}</p>
           )}
           {testStatus === "error" && (
-            <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+            <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-400">
               {testMessage}
             </p>
           )}
@@ -167,7 +164,7 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
       )}
 
       {error && (
-        <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+        <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-400">
           {error}
         </p>
       )}
