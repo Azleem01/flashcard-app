@@ -48,12 +48,12 @@ export default async function StudyPage({
   if (!allCards?.length) {
     return (
       <div className="min-h-full flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-xl font-semibold text-slate-900 mb-2">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-2">
           No cards in this deck yet
         </h2>
         <Link
           href={`/decks/${deckId}`}
-          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+          className="rounded-lg bg-indigo-600 dark:bg-[#1d9bf0] px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 dark:hover:bg-[#1a8cd8] transition"
         >
           Back to Deck
         </Link>
@@ -64,16 +64,16 @@ export default async function StudyPage({
   if (dueCards.length === 0) {
     return (
       <div className="min-h-full flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-xl font-semibold text-slate-900 mb-2">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-2">
           Nothing due for review!
         </h2>
-        <p className="text-slate-500 mb-6">
-          All cards in <span className="font-medium">{deck.title}</span> are
+        <p className="text-slate-500 dark:text-[#8b98a5] mb-6">
+          All cards in <span className="font-medium dark:text-[#e7e9ea]">{deck.title}</span> are
           scheduled for later.
         </p>
         <Link
           href={`/decks/${deckId}`}
-          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+          className="rounded-lg bg-indigo-600 dark:bg-[#1d9bf0] px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 dark:hover:bg-[#1a8cd8] transition"
         >
           Back to Deck
         </Link>
@@ -83,15 +83,15 @@ export default async function StudyPage({
 
   return (
     <div className="min-h-full">
-      <nav className="bg-white border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+      <nav className="bg-white dark:bg-[#1e2732] border-b border-slate-200 dark:border-[#38444d] px-6 py-4 flex items-center gap-3">
         <Link
           href={`/decks/${deckId}`}
-          className="text-sm text-slate-500 hover:text-slate-700 transition"
+          className="text-sm text-slate-500 dark:text-[#8b98a5] hover:text-slate-700 dark:hover:text-[#e7e9ea] transition"
         >
           ← {deck.title}
         </Link>
-        <span className="text-slate-300">/</span>
-        <span className="text-sm font-medium text-slate-900">
+        <span className="text-slate-300 dark:text-[#38444d]">/</span>
+        <span className="text-sm font-medium text-slate-900 dark:text-[#e7e9ea]">
           Study Session
         </span>
       </nav>

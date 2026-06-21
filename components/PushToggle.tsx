@@ -3,7 +3,6 @@
 import { useState, useTransition } from "react";
 import { savePushSubscription, deletePushSubscription } from "@/app/actions/push";
 
-/** Convert a base64 VAPID public key to the Uint8Array that PushManager expects. */
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
@@ -22,14 +21,15 @@ interface PushToggleProps {
 export function PushToggle({ initialEndpoint }: PushToggleProps) {
   const [endpoint, setEndpoint] = useState<string | null>(initialEndpoint);
   const [error, setError] = useState<string | null>(null);
-  const [testSent, setTestSent] = useState(false);
+  const [testStatus, setTestStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [testMessage, setTestMessage] = useState<string>("");
   const [isPending, startTransition] = useTransition();
 
   const isEnabled = !!endpoint;
 
   async function enable() {
     setError(null);
-    setTestSent(false);
+    setTestStatus("idle");
 
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
       setError("Web Push is not supported in this browser.");
@@ -38,12 +38,17 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
 
     const permission = await Notification.requestPermission();
     if (permission !== "granted") {
-      setError("Notification permission denied. Enable it in browser settings.");
+      setError("Notification permission denied. Enable it in your browser settings and try again.");
       return;
     }
 
     try {
       const registration = await navigator.serviceWorker.ready;
+
+      // Unsubscribe any stale subscription before creating a fresh one
+      const existing = await registration.pushManager.getSubscription();
+      if (existing) await existing.unsubscribe();
+
       const sub = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(
@@ -61,14 +66,14 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
         setEndpoint(json.endpoint);
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to subscribe.");
+      setError(err instanceof Error ? err.message : "Failed to subscribe. Check browser permissions.");
     }
   }
 
   async function disable() {
     if (!endpoint) return;
     setError(null);
-    setTestSent(false);
+    setTestStatus("idle");
 
     try {
       const registration = await navigator.serviceWorker.ready;
@@ -85,34 +90,37 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
   }
 
   async function sendTest() {
-    setTestSent(false);
-    setError(null);
+    setTestStatus("sending");
+    setTestMessage("");
     try {
       const res = await fetch("/api/push/send", { method: "POST" });
+      const body = await res.json();
       if (!res.ok) {
-        const body = await res.json();
-        setError(body.error ?? "Failed to send test notification.");
+        setTestStatus("error");
+        setTestMessage(body.error ?? "Failed to send notification.");
       } else {
-        setTestSent(true);
+        setTestStatus("sent");
+        setTestMessage("Notification sent — check your device!");
       }
     } catch {
-      setError("Network error sending test notification.");
+      setTestStatus("error");
+      setTestMessage("Network error. Make sure you're connected.");
     }
   }
 
   return (
     <div className="space-y-4">
-      {/* iOS constraint notice */}
-      <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
+      {/* iOS notice */}
+      <div className="rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
         <strong>iOS users:</strong> Web Push only works for PWAs added to your
-        Home Screen (iOS 16.4+). It does <em>not</em> work in the mobile Safari
-        browser tab. Tap the Share button → "Add to Home Screen" first.
+        Home Screen (iOS 16.4+). Tap the Share button → &ldquo;Add to Home Screen&rdquo; first.
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+      {/* Toggle row */}
+      <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] px-5 py-4 shadow-sm">
         <div>
-          <p className="font-medium text-slate-900">Study Reminders</p>
-          <p className="text-sm text-slate-500">
+          <p className="font-medium text-slate-900 dark:text-[#e7e9ea]">Study Reminders</p>
+          <p className="text-sm text-slate-500 dark:text-[#8b98a5]">
             {isEnabled
               ? "Push notifications are enabled."
               : "Get notified when cards are due for review."}
@@ -124,8 +132,8 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
           onClick={isEnabled ? disable : enable}
           disabled={isPending}
           aria-pressed={isEnabled}
-          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 ${
-            isEnabled ? "bg-indigo-600" : "bg-slate-200"
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-[#1d9bf0] focus:ring-offset-2 dark:focus:ring-offset-[#1e2732] disabled:opacity-50 ${
+            isEnabled ? "bg-indigo-600 dark:bg-[#1d9bf0]" : "bg-slate-200 dark:bg-[#38444d]"
           }`}
         >
           <span
@@ -136,25 +144,30 @@ export function PushToggle({ initialEndpoint }: PushToggleProps) {
         </button>
       </div>
 
+      {/* Test + status */}
       {isEnabled && (
-        <div className="flex items-center gap-3">
+        <div className="space-y-2">
           <button
             type="button"
             onClick={sendTest}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+            disabled={testStatus === "sending"}
+            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-4 py-2 text-sm font-medium text-slate-700 dark:text-[#e7e9ea] hover:bg-slate-50 dark:hover:bg-[#253341] disabled:opacity-50 transition"
           >
-            Send Test Notification
+            {testStatus === "sending" ? "Sending…" : "Send Test Notification"}
           </button>
-          {testSent && (
-            <span className="text-sm text-green-600 font-medium">
-              Notification sent!
-            </span>
+          {testStatus === "sent" && (
+            <p className="text-sm text-green-600 dark:text-green-400 font-medium">{testMessage}</p>
+          )}
+          {testStatus === "error" && (
+            <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+              {testMessage}
+            </p>
           )}
         </div>
       )}
 
       {error && (
-        <p className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <p className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-400">
           {error}
         </p>
       )}

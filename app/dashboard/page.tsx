@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/actions/auth";
 import { deleteDeck } from "@/app/actions/deck";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import type { Deck } from "@/types/database";
 
 export default async function DashboardPage() {
@@ -25,20 +26,21 @@ export default async function DashboardPage() {
 
   return (
     <div className="min-h-full">
-      <nav className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-        <span className="font-bold text-lg text-slate-900">FlashCards</span>
+      <nav className="bg-white dark:bg-[#1e2732] border-b border-slate-200 dark:border-[#38444d] px-6 py-4 flex items-center justify-between">
+        <span className="font-bold text-lg text-slate-900 dark:text-[#e7e9ea]">FlashCards</span>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-slate-500">{user!.email}</span>
+          <ThemeToggle />
+          <span className="text-sm text-slate-500 dark:text-[#8b98a5]">{user!.email}</span>
           <Link
             href="/profile"
-            className="text-sm text-slate-600 hover:text-slate-900 transition"
+            className="text-sm text-slate-600 dark:text-[#8b98a5] hover:text-slate-900 dark:hover:text-[#e7e9ea] transition"
           >
             Profile
           </Link>
           <form action={logout}>
             <button
               type="submit"
-              className="text-sm text-slate-600 hover:text-slate-900 transition"
+              className="text-sm text-slate-600 dark:text-[#8b98a5] hover:text-slate-900 dark:hover:text-[#e7e9ea] transition"
             >
               Sign out
             </button>
@@ -50,12 +52,12 @@ export default async function DashboardPage() {
         {/* Personal decks */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea]">
               My Personal Decks
             </h2>
             <Link
               href="/decks/new"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+              className="rounded-lg bg-indigo-600 dark:bg-[#1d9bf0] px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 dark:hover:bg-[#1a8cd8] transition"
             >
               + New Deck
             </Link>
@@ -77,7 +79,7 @@ export default async function DashboardPage() {
 
         {/* Global/university decks */}
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 mb-6">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-[#e7e9ea] mb-6">
             Explore University Decks
           </h2>
 
@@ -97,9 +99,9 @@ export default async function DashboardPage() {
 
 function EmptyState({ heading, body }: { heading: string; body: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 px-8 py-12 text-center">
-      <p className="font-medium text-slate-700">{heading}</p>
-      <p className="mt-1 text-sm text-slate-400">{body}</p>
+    <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#38444d] px-8 py-12 text-center">
+      <p className="font-medium text-slate-700 dark:text-[#e7e9ea]">{heading}</p>
+      <p className="mt-1 text-sm text-slate-400 dark:text-[#8b98a5]">{body}</p>
     </div>
   );
 }
@@ -118,14 +120,14 @@ function DeckGrid({
       {decks.map((deck) => (
         <li
           key={deck.id}
-          className="group relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md transition"
+          className="group relative rounded-xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] p-5 shadow-sm hover:shadow-md dark:hover:shadow-black/30 transition"
         >
           <Link href={`/decks/${deck.id}`} className="block">
-            <h3 className="font-semibold text-slate-900 group-hover:text-indigo-600 transition truncate">
+            <h3 className="font-semibold text-slate-900 dark:text-[#e7e9ea] group-hover:text-indigo-600 dark:group-hover:text-[#1d9bf0] transition truncate">
               {deck.title}
             </h3>
             {deck.description && (
-              <p className="mt-1 text-sm text-slate-500 line-clamp-2">
+              <p className="mt-1 text-sm text-slate-500 dark:text-[#8b98a5] line-clamp-2">
                 {deck.description}
               </p>
             )}

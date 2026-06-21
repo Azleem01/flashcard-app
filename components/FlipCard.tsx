@@ -25,30 +25,30 @@ export function FlipCard({ front, back, isFlipped, onClick }: FlipCardProps) {
       >
         {/* Front face */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 shadow-md"
+          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-slate-200 dark:border-[#38444d] bg-white dark:bg-[#1e2732] p-8 shadow-md"
           style={{ backfaceVisibility: "hidden" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 dark:text-[#1d9bf0] mb-4">
             Question
           </p>
-          <p className="text-center text-xl font-medium text-slate-900 leading-relaxed whitespace-pre-wrap">
+          <p className="text-center text-xl font-medium text-slate-900 dark:text-[#e7e9ea] leading-relaxed whitespace-pre-wrap">
             {front}
           </p>
-          <p className="mt-6 text-xs text-slate-400">Tap to reveal answer</p>
+          <p className="mt-6 text-xs text-slate-400 dark:text-[#8b98a5]">Tap to reveal answer</p>
         </div>
 
         {/* Back face */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50 p-8 shadow-md"
+          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-indigo-100 dark:border-[#1d9bf0]/30 bg-indigo-50 dark:bg-[#1d3a4f] p-8 shadow-md"
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
           }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 dark:text-[#1d9bf0] mb-4">
             Answer
           </p>
-          <p className="text-center text-xl font-medium text-slate-900 leading-relaxed whitespace-pre-wrap">
+          <p className="text-center text-xl font-medium text-slate-900 dark:text-[#e7e9ea] leading-relaxed whitespace-pre-wrap">
             {back}
           </p>
         </div>

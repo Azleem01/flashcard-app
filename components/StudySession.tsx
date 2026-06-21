@@ -32,7 +32,6 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
       const result = await gradeCard(current.id, grade);
       setLastInterval(result.interval);
       setIsFlipped(false);
-      // Small delay so the flip-back animation completes before advancing
       setTimeout(() => {
         setLastInterval(null);
         setIndex((i) => i + 1);
@@ -44,21 +43,21 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
     return (
       <div className="flex flex-col items-center justify-center text-center gap-6 py-20">
         <div className="text-5xl">🎉</div>
-        <h2 className="text-2xl font-bold text-slate-900">Session complete!</h2>
-        <p className="text-slate-500">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-[#e7e9ea]">Session complete!</h2>
+        <p className="text-slate-500 dark:text-[#8b98a5]">
           You reviewed all {cards.length} card{cards.length !== 1 ? "s" : ""}{" "}
-          in <span className="font-medium">{deckTitle}</span>.
+          in <span className="font-medium dark:text-[#e7e9ea]">{deckTitle}</span>.
         </p>
         <div className="flex gap-3">
           <Link
             href={`/decks/${deckId}`}
-            className="rounded-lg border border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
+            className="rounded-lg border border-slate-300 dark:border-[#38444d] px-5 py-2 text-sm font-semibold text-slate-700 dark:text-[#e7e9ea] hover:bg-slate-50 dark:hover:bg-[#253341] transition"
           >
             Back to Deck
           </Link>
           <Link
             href="/dashboard"
-            className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+            className="rounded-lg bg-indigo-600 dark:bg-[#1d9bf0] px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 dark:hover:bg-[#1a8cd8] transition"
           >
             Dashboard
           </Link>
@@ -70,19 +69,19 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
   return (
     <div className="max-w-xl mx-auto px-4 py-10 space-y-6">
       {/* Progress */}
-      <div className="flex items-center justify-between text-sm text-slate-500">
+      <div className="flex items-center justify-between text-sm text-slate-500 dark:text-[#8b98a5]">
         <span>
           Card {index + 1} of {cards.length}
         </span>
-        <div className="h-1.5 flex-1 mx-4 rounded-full bg-slate-200 overflow-hidden">
+        <div className="h-1.5 flex-1 mx-4 rounded-full bg-slate-200 dark:bg-[#38444d] overflow-hidden">
           <div
-            className="h-full bg-indigo-500 rounded-full transition-all duration-300"
+            className="h-full bg-indigo-500 dark:bg-[#1d9bf0] rounded-full transition-all duration-300"
             style={{ width: `${((index) / cards.length) * 100}%` }}
           />
         </div>
         <Link
           href={`/decks/${deckId}`}
-          className="text-xs text-slate-400 hover:text-slate-600 transition"
+          className="text-xs text-slate-400 dark:text-[#8b98a5] hover:text-slate-600 dark:hover:text-[#e7e9ea] transition"
         >
           Exit
         </Link>
@@ -98,7 +97,7 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
 
       {/* Feedback on last grade */}
       {lastInterval !== null && (
-        <p className="text-center text-xs text-slate-400 animate-pulse">
+        <p className="text-center text-xs text-slate-400 dark:text-[#8b98a5] animate-pulse">
           Next review in {lastInterval} day{lastInterval !== 1 ? "s" : ""}
         </p>
       )}
@@ -133,7 +132,7 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
       </div>
 
       {!isFlipped && (
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-sm text-slate-400 dark:text-[#8b98a5]">
           Tap the card to see the answer, then rate yourself.
         </p>
       )}
@@ -142,9 +141,9 @@ export function StudySession({ cards, deckId, deckTitle }: StudySessionProps) {
 }
 
 const colorMap = {
-  red: "border-red-200 text-red-700 hover:bg-red-50 disabled:opacity-50",
-  amber: "border-amber-200 text-amber-700 hover:bg-amber-50 disabled:opacity-50",
-  green: "border-green-200 text-green-700 hover:bg-green-50 disabled:opacity-50",
+  red: "border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50",
+  amber: "border-amber-200 dark:border-amber-900/50 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 disabled:opacity-50",
+  green: "border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 disabled:opacity-50",
 };
 
 function RatingButton({
@@ -165,7 +164,7 @@ function RatingButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex flex-col items-center gap-1 rounded-xl border bg-white px-3 py-3 transition ${colorMap[color]}`}
+      className={`flex flex-col items-center gap-1 rounded-xl border bg-white dark:bg-[#1e2732] px-3 py-3 transition ${colorMap[color]}`}
     >
       <span className="font-semibold text-sm">{label}</span>
       <span className="text-xs opacity-70">{description}</span>
